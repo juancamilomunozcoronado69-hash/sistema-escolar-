@@ -1,0 +1,19 @@
+
+{% extends "base.html" %}
+{% block title %}Docentes{% endblock %}
+{% block content %}
+<h3>Docentes</h3>
+<form method="post" class="row g-2 mb-3">
+  <div class="col-md-3"><input class="form-control" name="nombre" placeholder="Nombre completo" required></div>
+  <div class="col-md-3"><input class="form-control" name="documento" placeholder="Documento" required></div>
+  <div class="col-md-2"><input class="form-control" name="username" placeholder="usuario" required></div>
+  <div class="col-md-2"><input class="form-control" type="password" name="password" placeholder="contraseña" required></div>
+  <div class="col-md-2"><button class="btn btn-primary">Crear</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>Nombre</th><th>Documento</th><th>Usuario</th></tr></thead>
+  <tbody>
+    {% for d in data %}<tr><td>{{ d.id }}</td><td>{{ d.nombre }}</td><td>{{ d.documento }}</td><td>{{ d.user.username }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

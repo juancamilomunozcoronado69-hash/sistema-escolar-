@@ -1,0 +1,27 @@
+
+{% extends "base.html" %}
+{% block title %}Matrículas{% endblock %}
+{% block content %}
+<h3>Matrículas ({{ anio }})</h3>
+<form method="post" class="row g-2 mb-3">
+  <div class="col-md-5">
+    <select name="estudiante_id" class="form-select" required>
+      <option value="">Estudiante</option>
+      {% for e in estudiantes %}<option value="{{ e.id }}">{{ e.nombre }} ({{ e.documento }})</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-5">
+    <select name="curso_id" class="form-select" required>
+      <option value="">Curso</option>
+      {% for c in cursos %}<option value="{{ c.id }}">{{ c.grado.numero }}° {{ c.nombre }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-primary">Matricular</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>Estudiante</th><th>Curso</th><th>Año</th></tr></thead>
+  <tbody>
+    {% for m in data %}<tr><td>{{ m.id }}</td><td>{{ m.estudiante.nombre }}</td><td>{{ m.curso.grado.numero }}° {{ m.curso.nombre }}</td><td>{{ m.anio_lectivo }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

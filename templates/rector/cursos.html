@@ -1,0 +1,27 @@
+
+{% extends "base.html" %}
+{% block title %}Cursos{% endblock %}
+{% block content %}
+<h3>Cursos</h3>
+<form method="post" class="row g-2 mb-3">
+  <div class="col-md-3">
+    <select name="grado_id" class="form-select" required>
+      <option value="">Grado</option>
+      {% for g in grados %}<option value="{{ g.id }}">{{ g.numero }}°</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3"><input class="form-control" name="nombre" placeholder="p.ej. 6A" required></div>
+  <div class="col-md-3">
+    <select class="form-select" name="jornada">
+      <option>mañana</option><option>tarde</option>
+    </select>
+  </div>
+  <div class="col-md-3"><button class="btn btn-primary">Crear curso</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>Curso</th><th>Grado</th><th>Jornada</th></tr></thead>
+  <tbody>
+    {% for c in data %}<tr><td>{{ c.id }}</td><td>{{ c.nombre }}</td><td>{{ c.grado.numero }}°</td><td>{{ c.jornada }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

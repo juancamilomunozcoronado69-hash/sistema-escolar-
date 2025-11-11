@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}
+{% block title %}Panel Rector{% endblock %}
+{% block content %}
+<h2>Panel del Rector</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card"><div class="card-body"><b>Grados:</b> {{ grados|length }}</div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><b>Cursos:</b> {{ cursos }}</div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><b>Matriculados:</b> {{ estudiantes }}</div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><b>Alertas (&lt; 3.0):</b> {{ alertas|length }}</div></div></div>
+</div>
+
+<div class="list-group mb-4">
+  <a class="list-group-item list-group-item-action" href="{{ url_for('grados') }}">Gestionar grados</a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('cursos') }}">Gestionar cursos</a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('materias') }}">Gestionar materias</a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('docentes') }}">Gestionar docentes</a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('estudiantes') }}">Gestionar estudiantes</a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('matriculas') }}">Matrículas</a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('asignaciones') }}">Asignaciones (curso + materia + docente)</a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('reportes') }}">Reportes (imprimibles)</a>
+</div>
+{% endblock %}

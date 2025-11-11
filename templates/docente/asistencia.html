@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+{% block title %}Asistencia - {{ asig.materia.nombre }}{% endblock %}
+{% block content %}
+<h3>Asistencia - {{ asig.materia.nombre }} ({{ asig.curso.grado.numero }}° {{ asig.curso.nombre }})</h3>
+<form method="post" class="mb-3">
+  <div class="row g-2 align-items-end">
+    <div class="col-auto">
+      <label class="form-label">Fecha</label>
+      <input type="date" class="form-control" name="fecha" value="{{ fecha }}">
+    </div>
+    <div class="col-auto"><button class="btn btn-primary">Guardar asistencia</button></div>
+  </div>
+  <table class="table table-sm table-striped mt-3">
+    <thead><tr><th>Estudiante</th><th>Estado</th><th>Observación</th></tr></thead>
+    <tbody>
+      {% for m in matriculas %}
+        {% set r = registros.get(m.estudiante_id) %}
+        <tr>
+          <td>{{ m.estudiante.nombre }}</td>
+          <td>
+            <select class="form-select" name="estado_{{ m.estudiante_id }}">
+              {% for opt in ["presente","ausente","tarde"] %}
+                <option value="{{ opt }}" {% if r and r.estado==opt %}selected{% endif %}>{{ opt }}</option>
+              {% endfor %}
+            </select>
+          </td>
+          <td><input class="form-control" name="obs_{{ m.estudiante_id }}" value="{{ r.observacion if r else '' }}"></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</form>
+{% endblock %}

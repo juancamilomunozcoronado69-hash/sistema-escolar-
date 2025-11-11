@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block title %}Materias{% endblock %}
+{% block content %}
+<h3>Materias</h3>
+<form method="post" class="row g-2 mb-3">
+  <div class="col-md-4"><input class="form-control" name="nombre" placeholder="Nombre" required></div>
+  <div class="col-md-3"><input class="form-control" type="number" name="grado_min" min="0" max="11" value="0"></div>
+  <div class="col-md-3"><input class="form-control" type="number" name="grado_max" min="0" max="11" value="11"></div>
+  <div class="col-md-2"><button class="btn btn-primary">Crear</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>Nombre</th><th>Grado Mín</th><th>Grado Máx</th><th>Activa</th></tr></thead>
+  <tbody>
+    {% for m in data %}<tr><td>{{ m.id }}</td><td>{{ m.nombre }}</td><td>{{ m.grado_min }}</td><td>{{ m.grado_max }}</td><td>{{ 'Sí' if m.activa else 'No' }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

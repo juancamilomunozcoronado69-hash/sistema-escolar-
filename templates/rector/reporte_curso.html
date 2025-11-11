@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+{% block title %}Reporte {{ curso.grado.numero }}° {{ curso.nombre }}{% endblock %}
+{% block content %}
+<div class="no-print mb-3">
+  <a class="btn btn-secondary" href="{{ url_for('reportes') }}">Volver</a>
+  <button class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
+</div>
+<h3>Reporte - {{ curso.grado.numero }}° {{ curso.nombre }}</h3>
+<table class="table table-bordered table-sm">
+  <thead>
+    <tr>
+      <th>Estudiante</th>
+      {% for a in asignaciones %}<th colspan="{{ periodos|length }}" class="text-center">{{ a.materia.nombre }}</th>{% endfor %}
+    </tr>
+    <tr>
+      <th></th>
+      {% for a in asignaciones %}{% for p in periodos %}<th>{{ p.nombre }}</th>{% endfor %}{% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+  {% for m in matriculas %}
+    <tr>
+      <td>{{ m.estudiante.nombre }}</td>
+      {% for a in asignaciones %}
+        {% for p in periodos %}
+          <td>{{ notas[m.estudiante_id][a.id][p.id] if notas[m.estudiante_id][a.id][p.id] is not none else '' }}</td>
+        {% endfor %}
+      {% endfor %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

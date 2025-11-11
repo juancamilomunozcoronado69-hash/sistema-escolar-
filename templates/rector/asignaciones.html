@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+{% block title %}Asignaciones{% endblock %}
+{% block content %}
+<h3>Asignaciones (curso + materia + docente)</h3>
+<form method="post" class="row g-2 mb-3">
+  <div class="col-md-4">
+    <select name="curso_id" class="form-select" required>
+      <option value="">Curso</option>
+      {% for c in cursos %}<option value="{{ c.id }}">{{ c.grado.numero }}° {{ c.nombre }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <select name="materia_id" class="form-select" required>
+      <option value="">Materia</option>
+      {% for m in materias %}<option value="{{ m.id }}">{{ m.nombre }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4">
+    <select name="docente_id" class="form-select" required>
+      <option value="">Docente</option>
+      {% for d in docentes %}<option value="{{ d.id }}">{{ d.nombre }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-12 mt-2"><button class="btn btn-primary">Crear asignación</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>Curso</th><th>Materia</th><th>Docente</th></tr></thead>
+  <tbody>
+    {% for a in data %}<tr><td>{{ a.id }}</td><td>{{ a.curso.grado.numero }}° {{ a.curso.nombre }}</td><td>{{ a.materia.nombre }}</td><td>{{ a.docente.nombre }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

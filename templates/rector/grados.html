@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block title %}Grados{% endblock %}
+{% block content %}
+<h3>Grados - Año {{ anio }}</h3>
+<form method="post" class="row g-2 mb-3">
+  <div class="col-auto">
+    <input class="form-control" type="number" name="numero" min="0" max="11" placeholder="0-11" required>
+  </div>
+  <div class="col-auto"><button class="btn btn-primary">Agregar grado</button></div>
+</form>
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>Año</th></tr></thead>
+  <tbody>
+    {% for g in data %}<tr><td>{{ g.numero }}</td><td>{{ g.anio_lectivo }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

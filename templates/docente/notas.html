@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+{% block title %}Notas - {{ asig.materia.nombre }}{% endblock %}
+{% block content %}
+<h3>Notas - {{ asig.materia.nombre }} ({{ asig.curso.grado.numero }}° {{ asig.curso.nombre }})</h3>
+<form method="post">
+  <table class="table table-sm table-striped">
+    <thead>
+      <tr>
+        <th>Estudiante</th>
+        {% for p in periodos %}<th>{{ p.nombre }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in matriculas %}
+        <tr>
+          <td>{{ m.estudiante.nombre }}</td>
+          {% for p in periodos %}
+            <td style="max-width:120px">
+              <input type="number" step="0.01" min="0" max="5" class="form-control"
+                     name="nota_{{
+                        m.estudiante_id
+                     }}_{{
+                        p.id
+                     }}" value="{{ notas[m.estudiante_id][p.id] }}">
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <button class="btn btn-success">Guardar notas</button>
+</form>
+{% endblock %}
